@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151a22" />
+    <title>Web BIM Viewer</title>
+    <script type="module" crossorigin src="./assets/index-CYXQSPvJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BPCulhy2.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">BIM <span>VIEWER</span></div>
+        <label class="upload-button" title="上传 IFC 文件">
+          上传 IFC<input id="ifc-file-input" type="file" accept=".ifc,application/x-step" />
+        </label>
+        <span id="model-status" class="status">正在加载默认模型…</span>
+        <div class="toolbar">
+          <button id="fit-button" title="适配模型">Fit</button>
+          <button id="reset-button" title="重置视图">Reset</button>
+          <button id="hide-button" title="隐藏选中构件" disabled>Hide</button>
+          <button id="isolate-button" title="仅显示选中构件" disabled>Isolate</button>
+          <button id="show-all-button" title="显示所有构件" disabled>Show All</button>
+          <button id="fullscreen-button" title="全屏">全屏</button>
+        </div>
+      </header>
+      <main class="layout right-collapsed">
+        <aside class="sidebar left-panel">
+          <button class="sidebar-toggle" data-sidebar="left" aria-expanded="true" title="隐藏左侧栏">◀</button>
+          <section class="panel-section">
+            <label for="search-input">构件搜索</label>
+            <input id="search-input" type="search" placeholder="名称、类型或 ID" />
+            <div id="search-results" class="tree search-results"></div>
+          </section>
+          <section class="panel-section floors-section">
+            <label for="floor-select">楼层筛选</label>
+            <select id="floor-select" disabled><option value="">全部楼层</option></select>
+          </section>
+          <section class="panel-section tree-section">
+            <div class="section-title">模型树</div>
+            <div id="model-tree" class="tree"><div class="empty">暂无 IFC 模型树</div></div>
+          </section>
+        </aside>
+        <section id="viewer-host" class="viewer-host">
+          <canvas id="viewer-canvas"></canvas>
+          <div id="drop-hint" class="drop-hint">拖放 IFC 文件到此处上传</div>
+          <div class="future-tools" aria-label="后续功能预留">
+            <button disabled title="后续版本">Section Box</button>
+            <button disabled title="后续版本">Measure</button>
+            <button disabled title="后续版本">First Person</button>
+          </div>
+        </section>
+        <aside class="sidebar right-panel collapsed">
+          <button class="sidebar-toggle" data-sidebar="right" aria-expanded="false" title="显示属性">属性 ◀</button>
+          <section class="panel-section property-section">
+            <div class="section-title">IFC 属性</div>
+            <div id="property-panel" class="properties"><div class="empty">选择 IFC 构件以查看属性</div></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
